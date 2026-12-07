@@ -483,7 +483,7 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
     timeZoneName: 'short'
   });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let motionEnabled = !reduced.matches, shown = 0, baseTotal = null, snapshotMs = 0;
+  let motionEnabled = true, shown = 0, baseTotal = null, snapshotMs = 0;
   let ratePerSec = 0, maxBridgeSec = 3600, frame = 0, liveTimer = 0, visible = false, entered = false;
 
   function paint(value) {
@@ -503,7 +503,7 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
     const prevStr = format.format(shown);
     const nextStr = format.format(rounded);
     const slots = display.children;
-    if (prevStr.length !== nextStr.length || slots.length !== nextStr.length || !motionEnabled || reduced.matches) {
+    if (prevStr.length !== nextStr.length || slots.length !== nextStr.length || !motionEnabled) {
       paint(rounded);
       return;
     }
@@ -540,11 +540,11 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
     const pill = $('usage-live-pill'), label = $('usage-live-rate');
     if (!pill || !label) return;
     const elapsedSec = snapshotMs ? Math.max(0, (Date.now() - snapshotMs) / 1000) : 0;
-    const active = motionEnabled && !reduced.matches && ratePerSec > 0 && elapsedSec < maxBridgeSec;
+    const active = motionEnabled && ratePerSec > 0 && elapsedSec < maxBridgeSec;
     pill.classList.toggle('is-paused', !active);
     if (!ratePerSec) {
       label.textContent = 'VERIFIED SNAPSHOT';
-    } else if (!motionEnabled || reduced.matches) {
+    } else if (!motionEnabled) {
       label.textContent = 'PAUSED · ~' + format.format(Math.round(ratePerSec)) + ' tok/s';
     } else if (elapsedSec >= maxBridgeSec) {
       label.textContent = 'CHECKPOINT LOCKED';
@@ -561,7 +561,7 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
   function scheduleLiveTick() {
     stopLiveTicker();
     updateLiveBadge();
-    if (!motionEnabled || reduced.matches || baseTotal === null || ratePerSec <= 0 || frame !== 0) return;
+    if (!motionEnabled || baseTotal === null || ratePerSec <= 0 || frame !== 0) return;
     const delayMs = 720 + Math.round(Math.random() * 420);
     liveTimer = setTimeout(() => {
       const elapsedSec = Math.max(0, (Date.now() - snapshotMs) / 1000);
@@ -591,10 +591,10 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
   }
   function syncControls() {
     const ready = baseTotal !== null;
-    $('usage-motion').disabled = !ready || reduced.matches;
+    $('usage-motion').disabled = !ready;
     $('usage-motion').setAttribute('aria-pressed', String(!motionEnabled));
     $('usage-motion').textContent = motionEnabled ? 'Pause live ticker' : 'Resume live ticker';
-    $('usage-replay').disabled = !ready || !motionEnabled || reduced.matches;
+    $('usage-replay').disabled = !ready || !motionEnabled;
     updateLiveBadge();
   }
   function animate(from, to, duration) {
