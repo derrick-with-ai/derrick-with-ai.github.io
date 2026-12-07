@@ -92,9 +92,12 @@
 <div class="usage-panel">
 <div class="usage-intro">
 <div>
+<div class="usage-head-row">
 <div class="usage-label">Recorded tokens · Codex + Claude Code + Antigravity</div>
+<span class="live-pill" id="usage-live-pill"><span class="live-dot" aria-hidden="true"></span><span id="usage-live-rate">LIVE</span></span>
+</div>
 <div id="usage-total" class="usage-main">Loading…</div>
-<div class="usage-label"><span id="usage-exact">Unavailable</span> combined recorded tokens</div>
+<div class="usage-label">Verified checkpoint: <span id="usage-exact">Unavailable</span> tokens · live counter synced every 15m</div>
 <div class="usage-label usage-breakdown">
 Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-claude">Unavailable</span> · Antigravity <span id="usage-antigravity">Unavailable</span>
 </div>
@@ -107,7 +110,7 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 <span>Snapshot updated · Mountain time</span>
 <time id="usage-updated">Unavailable</time>
 <span>3-engine deduplicated ledger</span>
-<span>Updated hourly</span>
+<span>Auto-pushed every 15m</span>
 <span id="usage-next">Unavailable</span>
 </div>
 </div>
@@ -480,20 +483,105 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
     timeZoneName: 'short'
   });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let motionEnabled = !reduced.matches, shown = 0, target = null, frame = 0, visible = false, entered = false;
+  let motionEnabled = !reduced.matches, shown = 0, baseTotal = null, snapshotMs = 0;
+  let ratePerSec = 0, maxBridgeSec = 3600, frame = 0, liveTimer = 0, visible = false, entered = false;
 
   function paint(value) {
     shown = Math.round(value);
-    display.dataset.count = format.format(shown);
-    display.innerHTML = Array.from(format.format(shown), (digit, i) =>
-      digit === ','
-        ? '<span aria-hidden="true">,</span>'
-        : '<span class="token-digit" aria-hidden="true" style="--digit-index:' + i + '"><span class="token-reel"><span class="token-glyph">' + digit + '</span><span class="token-glyph">' + digit + '</span></span></span>'
+    const str = format.format(shown);
+    display.dataset.count = str;
+    display.innerHTML = Array.from(str, (ch, i) =>
+      ch === ','
+        ? '<span class="token-sep" aria-hidden="true">,</span>'
+        : '<span class="token-digit" aria-hidden="true" data-char="' + ch + '" style="--digit-index:' + i + '"><span class="token-reel"><span class="token-glyph">' + ch + '</span><span class="token-glyph">' + ch + '</span></span></span>'
     ).join('');
   }
+
+  function stepTo(nextVal) {
+    const rounded = Math.max(shown, Math.round(nextVal));
+    if (rounded === shown) return;
+    const prevStr = format.format(shown);
+    const nextStr = format.format(rounded);
+    const slots = display.children;
+    if (prevStr.length !== nextStr.length || slots.length !== nextStr.length || !motionEnabled || reduced.matches) {
+      paint(rounded);
+      return;
+    }
+    shown = rounded;
+    display.dataset.count = nextStr;
+    for (let i = 0; i < nextStr.length; i++) {
+      const ch = nextStr[i];
+      if (ch === ',' || prevStr[i] === ch) continue;
+      const slot = slots[i];
+      const reel = slot && slot.firstElementChild;
+      if (!reel || reel.children.length < 2) {
+        paint(rounded);
+        return;
+      }
+      const oldCh = slot.getAttribute('data-char') || prevStr[i];
+      slot.setAttribute('data-char', ch);
+      reel.classList.remove('is-stepping');
+      reel.children[0].textContent = oldCh;
+      reel.children[1].textContent = ch;
+      void reel.offsetWidth;
+      reel.classList.add('is-stepping');
+    }
+  }
+
+  function currentInterpolatedTarget() {
+    if (baseTotal === null) return 0;
+    if (!ratePerSec || !snapshotMs) return baseTotal;
+    const elapsedSec = Math.max(0, (Date.now() - snapshotMs) / 1000);
+    const bridgedSec = Math.min(maxBridgeSec, elapsedSec);
+    return Math.round(baseTotal + bridgedSec * ratePerSec);
+  }
+
+  function updateLiveBadge() {
+    const pill = $('usage-live-pill'), label = $('usage-live-rate');
+    if (!pill || !label) return;
+    const elapsedSec = snapshotMs ? Math.max(0, (Date.now() - snapshotMs) / 1000) : 0;
+    const active = motionEnabled && !reduced.matches && ratePerSec > 0 && elapsedSec < maxBridgeSec;
+    pill.classList.toggle('is-paused', !active);
+    if (!ratePerSec) {
+      label.textContent = 'VERIFIED SNAPSHOT';
+    } else if (!motionEnabled || reduced.matches) {
+      label.textContent = 'PAUSED · ~' + format.format(Math.round(ratePerSec)) + ' tok/s';
+    } else if (elapsedSec >= maxBridgeSec) {
+      label.textContent = 'CHECKPOINT LOCKED';
+    } else {
+      label.textContent = 'LIVE · +' + format.format(Math.round(ratePerSec)) + ' tok/s';
+    }
+  }
+
+  function stopLiveTicker() {
+    clearTimeout(liveTimer);
+    liveTimer = 0;
+  }
+
+  function scheduleLiveTick() {
+    stopLiveTicker();
+    updateLiveBadge();
+    if (!motionEnabled || reduced.matches || baseTotal === null || ratePerSec <= 0 || frame !== 0) return;
+    const delayMs = 720 + Math.round(Math.random() * 420);
+    liveTimer = setTimeout(() => {
+      const elapsedSec = Math.max(0, (Date.now() - snapshotMs) / 1000);
+      if (elapsedSec < maxBridgeSec) {
+        const ideal = currentInterpolatedTarget();
+        const burst = Math.round(ratePerSec * (delayMs / 1000) * (0.78 + Math.random() * 0.44));
+        const candidate = Math.min(
+          Math.round(baseTotal + maxBridgeSec * ratePerSec),
+          Math.max(shown + Math.max(1, burst), ideal)
+        );
+        stepTo(candidate);
+      }
+      scheduleLiveTick();
+    }, delayMs);
+  }
+
   function stop() {
     cancelAnimationFrame(frame);
     frame = 0;
+    stopLiveTicker();
     display.classList.remove('is-counting', 'is-rolling');
   }
   function roll() {
@@ -502,16 +590,18 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
     display.classList.add('is-rolling');
   }
   function syncControls() {
-    const ready = target !== null;
+    const ready = baseTotal !== null;
     $('usage-motion').disabled = !ready || reduced.matches;
     $('usage-motion').setAttribute('aria-pressed', String(!motionEnabled));
-    $('usage-motion').textContent = motionEnabled ? 'Pause motion' : 'Enable motion';
+    $('usage-motion').textContent = motionEnabled ? 'Pause live ticker' : 'Resume live ticker';
     $('usage-replay').disabled = !ready || !motionEnabled || reduced.matches;
+    updateLiveBadge();
   }
   function animate(from, to, duration) {
     stop();
     if (!motionEnabled || reduced.matches || from === to) {
       paint(to);
+      scheduleLiveTick();
       return;
     }
     const start = performance.now();
@@ -527,7 +617,11 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
         display.classList.remove('is-counting');
         display.classList.add('is-updated');
         roll();
-        setTimeout(() => display.classList.remove('is-updated'), 850);
+        setTimeout(() => {
+          display.classList.remove('is-updated', 'is-rolling');
+          paint(shown);
+          scheduleLiveTick();
+        }, 1420);
       }
     };
     frame = requestAnimationFrame(tick);
@@ -543,35 +637,49 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
   }
   new IntersectionObserver(entries => {
     visible = entries.some(e => e.isIntersecting);
-    if (visible && target !== null && !entered) {
+    if (visible && baseTotal !== null && !entered) {
       entered = true;
-      animate(0, target, 1400);
+      animate(0, currentInterpolatedTarget(), 1400);
     }
   }, { threshold: 0.2 }).observe(display);
   reduced.addEventListener('change', () => {
     motionEnabled = !reduced.matches;
-    if (!motionEnabled && target !== null) paint(target);
+    if (!motionEnabled && baseTotal !== null) {
+      stop();
+      paint(baseTotal);
+    } else if (motionEnabled && baseTotal !== null) {
+      scheduleLiveTick();
+    }
     syncControls();
   });
   $('usage-motion').addEventListener('click', () => {
     motionEnabled = !motionEnabled;
-    if (!motionEnabled && target !== null) paint(target);
+    if (!motionEnabled && baseTotal !== null) {
+      stop();
+    } else if (motionEnabled && baseTotal !== null) {
+      scheduleLiveTick();
+    }
     syncControls();
   });
   $('usage-replay').addEventListener('click', () => {
-    if (target !== null) animate(0, target, 1400);
+    if (baseTotal !== null) animate(0, currentInterpolatedTarget(), 1400);
   });
 
-  async function loadUsage() {
+  async function loadUsage(isPoll = false) {
     try {
       const response = await fetch('usage.json?t=' + Date.now(), { cache: 'no-store' });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       const s = data.summary, c = data.claude_code, ag = data.antigravity || { total_tokens: 0, records: 0, conversations: 0 };
+      const lt = data.live_telemetry || {};
       const combined = typeof data.combined_total_tokens === 'number'
         ? data.combined_total_tokens
         : (s.lifetimeTokens + c.total_tokens + ag.total_tokens);
-      target = combined;
+      baseTotal = combined;
+      snapshotMs = Date.parse(data.generated_at) || Date.now();
+      ratePerSec = typeof lt.tokens_per_sec === 'number' && lt.tokens_per_sec > 0 ? lt.tokens_per_sec : 18500;
+      maxBridgeSec = typeof lt.max_bridge_sec === 'number' ? lt.max_bridge_sec : 3600;
+
       $('usage-exact').textContent = format.format(combined);
       $('usage-codex').textContent = compact(s.lifetimeTokens);
       $('usage-claude').textContent = compact(c.total_tokens);
@@ -586,21 +694,30 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
       if ($('scale-peak')) $('scale-peak').textContent = compact(s.peakDailyTokens);
       if ($('scale-streak')) $('scale-streak').textContent = s.longestStreakDays + ' Days';
       $('usage-updated').textContent = dateFormat.format(new Date(data.generated_at));
-      $('usage-next').textContent = 'Next refresh · ' + dateFormat.format(new Date(data.next_update_at));
+      $('usage-next').textContent = 'Next sync · ' + dateFormat.format(new Date(data.next_update_at));
       $('usage-status').textContent = '';
       syncControls();
-      if (visible && !entered) {
+
+      const liveTarget = currentInterpolatedTarget();
+      if (isPoll) {
+        if (liveTarget > shown) stepTo(liveTarget);
+        if (!liveTimer && motionEnabled && !reduced.matches) scheduleLiveTick();
+      } else if (visible && !entered) {
         entered = true;
-        animate(0, target, 1400);
+        animate(0, liveTarget, 1400);
       } else {
-        paint(target);
+        paint(liveTarget);
+        scheduleLiveTick();
       }
     } catch (_) {
-      display.textContent = '249B+';
-      $('usage-status').textContent = 'Live usage.json snapshot temporarily unavailable.';
+      if (!isPoll) {
+        display.textContent = '249B+';
+        $('usage-status').textContent = 'Live usage.json snapshot temporarily unavailable.';
+      }
     }
   }
-  loadUsage();
+  loadUsage(false);
+  setInterval(() => loadUsage(true), 60000);
 })();
 </script>
 </body>

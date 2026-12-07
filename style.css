@@ -147,7 +147,15 @@ code { font: inherit; }
 .token-reel { display: block; }
 .token-glyph { display: block; height: 1.2em; line-height: 1.2; }
 .usage-main.is-rolling .token-reel { animation: token-roll 1.35s cubic-bezier(.2,.7,.25,1) both; animation-delay: calc(var(--digit-index) * 70ms); }
+.token-reel.is-stepping { animation: digit-step 420ms cubic-bezier(.22,1,.36,1) forwards; }
 @keyframes token-roll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes digit-step { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+.usage-head-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.live-pill { display: inline-flex; align-items: center; gap: 8px; padding: 3px 10px; border: 1px solid var(--lime-line); border-radius: 999px; background: #101A12; color: var(--lime); font: 11px/1.5 var(--mono); letter-spacing: .5px; }
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 8px var(--lime); animation: live-pulse 1.8s ease-in-out infinite; }
+.live-pill.is-paused { border-color: var(--line); color: var(--muted); background: transparent; }
+.live-pill.is-paused .live-dot { background: var(--dim); box-shadow: none; animation: none; }
+@keyframes live-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .38; transform: scale(.86); } }
 .usage-label { color: #B8C6BB; font-size: 14px; }
 .usage-breakdown { margin-top: 12px; font-family: var(--mono); font-size: 13px; }
 .usage-milestones { margin-top: 24px; }
