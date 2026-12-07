@@ -33,7 +33,7 @@
 </a>
 <nav class="desktop-nav" aria-label="Main">
 <a href="#ai-usage">01 / AI Activity</a>
-<a href="#systems">02 / Systems</a>
+<a href="#systems">02 / Flywheels</a>
 <a href="#scale">03 / Scale</a>
 <a href="#principles">04 / Principles</a>
 <a href="#logs">05 / Logs</a>
@@ -45,7 +45,7 @@
 <summary>Menu</summary>
 <nav aria-label="Main">
 <a href="#ai-usage">01 / AI Activity</a>
-<a href="#systems">02 / Systems</a>
+<a href="#systems">02 / Flywheels</a>
 <a href="#scale">03 / Scale</a>
 <a href="#principles">04 / Principles</a>
 <a href="#logs">05 / Logs</a>
@@ -150,14 +150,17 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 <section id="systems" class="content-section" aria-labelledby="systems-title">
 <div class="section-head">
 <div>
-<p class="eyebrow">02 / SYSTEMS</p>
-<h2 id="systems-title">Active Engines &amp; Multi-Agent Runtimes</h2>
+<p class="eyebrow">02 / ARCHITECTURE &amp; CLOSED-LOOP FLYWHEELS</p>
+<h2 id="systems-title">One Control Plane. Three Self-Calibrating Flywheels.</h2>
 </div>
-<p class="section-note">Autonomous control planes, deterministic execution, and fail-closed gates.</p>
+<p class="section-note">A shared multi-agent foundation governing closed-loop execution, attribution, and recalibration.</p>
+</div>
+<div class="topology-bar" aria-label="Flywheel architecture topology">
+<strong>ARCHITECTURE TOPOLOGY:</strong> Foundation Layer (<code>local-dev-agent</code> + <code>quality-shield</code>) ──▶ Drives 3 Closed-Loop Flywheels: <strong>01 Quant</strong> · <strong>02 Media &amp; Eval</strong> · <strong>03 Adaptive Mastery</strong>
 </div>
 <div class="systems-grid">
 <article class="card system-card">
-<p class="badge">DEV CONTROL PLANE</p>
+<p class="badge">FOUNDATION · DEV CONTROL PLANE</p>
 <h3>local-dev-agent (LDA)</h3>
 <p>A multi-agent development control plane orchestrating specialized engineering roles, formal research admission and certification workflows, and sealed hand-offs between agents.</p>
 <div class="tags">
@@ -167,7 +170,7 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 </div>
 </article>
 <article class="card system-card">
-<p class="badge">VERIFICATION GATE</p>
+<p class="badge">FOUNDATION · VERIFICATION GATE</p>
 <h3>quality-shield (QE Quality Lab)</h3>
 <p>Independent defect-finding and verification repository enforcing fail-closed release gates. Inspects provider-owned evidence and halts pipelines on missing evidence, hash drift, or self-claimed passes.</p>
 <div class="tags">
@@ -176,43 +179,47 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 <span>Audit Receipts</span>
 </div>
 </article>
-<article class="card system-card">
-<p class="badge">EXECUTION &amp; RESEARCH</p>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 01 · QUANT EXECUTION &amp; RESEARCH</p>
 <h3>QuantEngine &amp; QuantLab</h3>
-<p>Quantitative execution engine providing exchange connectivity, real-time event processing, risk lifecycle management, and MCP automation, paired with an offline strategy research and scanning platform.</p>
+<p>Closed-loop quantitative flywheel pairing an offline strategy research and scanning platform with a real-time execution runtime enforcing risk lifecycle controls and MCP automation.</p>
+<p class="loop-line">Hypothesis Scan → Risk Gate → Live Execution → Post-Run Calibration ↻</p>
 <div class="tags">
+<span>Closed-Loop Flywheel</span>
 <span>Real-time Processing</span>
 <span>Risk Controls</span>
-<span>MCP Tools</span>
 </div>
 </article>
-<article class="card system-card">
-<p class="badge">DATA &amp; ATTRIBUTION</p>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 01 · DATA &amp; CAUSAL FEEDBACK</p>
 <h3>tick-data-center &amp; market-causality</h3>
-<p>Fail-closed tick data warehouse that ingests, verifies manifests, and deterministically replays market facts, coupled with a read-only causal knowledge engine enforcing point-in-time input discipline.</p>
+<p>The factual feedback spine of Flywheel 01: fail-closed tick ingestion, deterministic market replay, and a read-only causal engine enforcing point-in-time input discipline.</p>
+<p class="loop-line">Tick Ingest → Manifest Verify → Deterministic Replay → Causal Attribution ↻</p>
 <div class="tags">
+<span>Closed-Loop Flywheel</span>
 <span>Replay Verifiability</span>
-<span>Causal Attribution</span>
-<span>Read-Only</span>
+<span>Point-in-Time</span>
 </div>
 </article>
-<article class="card system-card">
-<p class="badge">MEDIA &amp; EVAL PIPELINE</p>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 02 · MEDIA &amp; EVAL FLYWHEEL</p>
 <h3>CognitoBrand</h3>
-<p>Stateful multi-agent rendering, audio synthesis, and pre-flight evaluation pipeline compiling verified engineering traces into deterministic Remotion builds with closed-loop telemetry.</p>
+<p>Closed-loop media and evaluation flywheel compiling verified engineering traces through pre-flight exams and deterministic Remotion builds, recalibrated by 24h/72h/7d telemetry.</p>
+<p class="loop-line">Audience Hypothesis → Pre-Flight Exam → Remotion Ship → 72h Eval Calibration ↻</p>
 <div class="tags">
+<span>Closed-Loop Flywheel</span>
 <span>Remotion Engine</span>
 <span>State-Machine QA</span>
-<span>Eval Flywheel</span>
 </div>
 </article>
-<article class="card system-card">
-<p class="badge">LOCAL-FIRST LEARNING</p>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 03 · ADAPTIVE MASTERY FLYWHEEL</p>
 <h3>Holton Math Lab &amp; EnglishOS</h3>
-<p>Local-first, paper-first adaptive practice systems built on structured skill trees, where constrained autonomous agents extend daily problem sets outward from verified mastery.</p>
+<p>Local-first, paper-first learning flywheels built on structured skill trees, where constrained agents diagnose daily evidence and extend practice sets outward from verified cold retention.</p>
+<p class="loop-line">Paper Attempt → Evidence Diagnosis → Frontier Extension → Cold Retention ↻</p>
 <div class="tags">
+<span>Closed-Loop Flywheel</span>
 <span>Local-First</span>
-<span>Paper-First</span>
 <span>Skill Trees</span>
 </div>
 </article>

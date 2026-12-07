@@ -72,6 +72,10 @@ a.btn:hover, button.btn:hover { transform: translateY(-2px); border-color: var(-
 .card p { font-size: 15px; }
 .card .badge { align-self: flex-end; margin-bottom: 16px; color: var(--muted); font: 11px/1.6 var(--mono); letter-spacing: 1px; }
 .card .badge.badge-lime { color: var(--lime); }
+.flywheel-card { border-color: #394728; border-left: 3px solid var(--lime); }
+.topology-bar { margin-bottom: 20px; padding: 16px 24px; border: 1px solid var(--lime-line); border-radius: 8px; background: #101812; color: var(--text); font: 13px/1.8 var(--mono); }
+.topology-bar strong { color: var(--lime); letter-spacing: 1px; }
+.loop-line { margin: 4px 0 18px; padding-top: 14px; border-top: 1px solid var(--line); color: #D7E5C8; font: 12px/1.7 var(--mono); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tags span { padding: 4px 8px; border-radius: 3px; background: #212937; color: #BCC7D6; font: 12px/1.6 var(--mono); }
 .system-card .tags { margin-top: auto; padding-top: 4px; }
