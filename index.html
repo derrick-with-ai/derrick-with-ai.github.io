@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>Derrick with AI — Production systems, built with verified agents.</title>
-<meta name="description" content="19 years architecting distributed systems, now running 100+ coding agents behind deterministic release gates across 228B+ recorded tokens.">
+<meta name="description" content="19 years architecting distributed systems, now running 100+ coding agents behind deterministic release gates across 249B+ recorded tokens.">
 <link rel="canonical" href="./">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Derrick with AI — Production systems, built with verified agents.">
-<meta property="og:description" content="19 years in distributed systems architecture · 228B+ recorded agent tokens across Codex, Claude Code, and Antigravity.">
+<meta property="og:description" content="19 years in distributed systems architecture · 249B+ recorded agent tokens across Codex, Claude Code, and Antigravity.">
 <meta property="og:url" content="./">
 <meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Derrick with AI — Production systems, built with verified agents.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Derrick with AI — Production systems, built with verified agents.">
-<meta name="twitter:description" content="19 years in distributed systems architecture · 228B+ recorded agent tokens across Codex, Claude Code, and Antigravity.">
+<meta name="twitter:description" content="19 years in distributed systems architecture · 249B+ recorded agent tokens across Codex, Claude Code, and Antigravity.">
 <meta name="twitter:image" content="og.png">
 <meta name="twitter:image:alt" content="Derrick with AI — Production systems, built with verified agents.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -66,7 +66,7 @@
 <a class="btn primary" href="harness.html">Explore Cleanroom Harness →</a>
 <a class="btn" href="https://x.com/derrickwithai" rel="noopener">Follow on X</a>
 </div>
-<a class="aux-link" href="#ai-usage">Inspect 228B+ Recorded Token Ledger ↓</a>
+<a class="aux-link" href="#ai-usage">Inspect 249B+ Recorded Token Ledger ↓</a>
 </div>
 <div class="hero-artifact" aria-hidden="true">
 <p class="micro-label">SYSTEM-MINDED<br>DECOMPOSITION</p>
@@ -107,22 +107,22 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 <span>Snapshot updated · Mountain time</span>
 <time id="usage-updated">Unavailable</time>
 <span>3-engine deduplicated ledger</span>
-<span>Updated daily at 06:00 MT</span>
+<span>Updated hourly</span>
 <span id="usage-next">Unavailable</span>
 </div>
 </div>
-<p class="usage-note">Codex: official account summary. Claude Code &amp; Antigravity: deduplicated append-only local session ledgers, including prompt cache reads. Different accounting methods; measures engineering execution volume, not cloud billing invoices.</p>
-<div class="usage-label usage-milestones">Operational milestones</div>
+<p class="usage-note">Codex, Claude Code, and Antigravity: deduplicated append-only local ledgers combined with verified historical account baselines, including prompt cache reads. Measures real engineering execution volume, not cloud billing invoices.</p>
+<div class="usage-label usage-milestones">Operational milestones (dynamically computed across all 3 engines)</div>
 <div class="usage-stats">
 <div class="usage-stat"><strong id="usage-peak">Unavailable</strong><span>Peak daily tokens</span></div>
 <div class="usage-stat"><strong id="usage-turn">Unavailable</strong><span>Longest autonomous task</span></div>
-<div class="usage-stat"><strong id="usage-longest">Unavailable</strong><span>Longest daily streak</span></div>
+<div class="usage-stat"><strong id="usage-longest">Unavailable</strong><span>Active / longest daily streak</span></div>
 <div class="usage-stat"><strong id="usage-ag-steps">Unavailable</strong><span>Antigravity verified steps</span></div>
 </div>
 <p id="usage-status" class="usage-note" role="status">Loading the published usage snapshot…</p>
 <details class="scope-details">
 <summary>Source &amp; published snapshot</summary>
-<p>This static page reads <code>usage.json</code> once on load with zero user tracking. Codex figures come from the five account-wide aggregate fields in the published snapshot. Antigravity figures aggregate deduplicated <code>transcript.jsonl</code> step records (<code>input_tokens + output_tokens + cache_read_tokens</code>, excluding duplicate full transcripts). Conversation text, task names, and credentials are never exported.</p>
+<p>This static page reads <code>usage.json</code> once on load (with <code>?t=</code> cache-busting) and sets zero user trackers. Codex combines the official Oct 2026 account summary baseline (102.67B) with monotonic post-cutoff local SQLite thread ledgers. Claude Code combines the Jan–Apr 2026 fixed baseline (15.89B) with append-only session ledgers. Antigravity aggregates deduplicated <code>transcript.jsonl</code> step records. Peak daily throughput and daily streaks are computed live across all three engines in Mountain Time.</p>
 <p><a href="usage.json" target="_blank" rel="noopener">View aggregate usage.json →</a></p>
 </details>
 <details class="scope-details">
@@ -236,14 +236,19 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 </div>
 <div class="metrics-grid">
 <article class="card metric">
-<p class="metric-value">2.17B</p>
+<p class="metric-value" id="scale-peak">6.54B</p>
 <h3>Peak Single-Day Token Throughput</h3>
-<p class="scope">Recorded during intensive parallel multi-agent development and verification runs.</p>
+<p class="scope">Combined 24-hour execution volume across parallel multi-agent development and verification runs.</p>
 </article>
 <article class="card metric">
-<p class="metric-value">71 Days</p>
+<p class="metric-value" id="scale-streak">78 Days</p>
 <h3>Longest Daily Activity Streak</h3>
-<p class="scope">Consecutive days of verified repository commits and gated agent execution.</p>
+<p class="scope">Consecutive days of verified repository commits and gated multi-agent execution.</p>
+</article>
+<article class="card metric">
+<p class="metric-value">9,501</p>
+<h3>Automated Release Gate Tests</h3>
+<p class="scope">Guarding 967K+ net git-tracked lines across 13 production repos and 10,308 mainline commits.</p>
 </article>
 <article class="card metric">
 <p class="metric-value">99.98%</p>
@@ -439,7 +444,7 @@ def verify_agent_output(receipt: QualityReceipt, expected_hash: str) -&gt; None:
 <div>
 <p class="footer-heading">DERRICK WITH AI</p>
 <p class="footer-tagline">Production systems. Verified agents.</p>
-<p>19 years in distributed systems architecture · 228B+ recorded tokens across Codex, Claude Code, and Antigravity.</p>
+<p>19 years in distributed systems architecture · 249B+ recorded tokens across Codex, Claude Code, and Antigravity.</p>
 </div>
 <div>
 <p class="footer-heading">NAVIGATION &amp; LEGAL</p>
@@ -559,7 +564,7 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
 
   async function loadUsage() {
     try {
-      const response = await fetch('usage.json', { cache: 'no-cache' });
+      const response = await fetch('usage.json?t=' + Date.now(), { cache: 'no-store' });
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const data = await response.json();
       const s = data.summary, c = data.claude_code, ag = data.antigravity || { total_tokens: 0, records: 0, conversations: 0 };
@@ -573,8 +578,13 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
       $('usage-antigravity').textContent = compact(ag.total_tokens);
       $('usage-peak').textContent = compact(s.peakDailyTokens);
       $('usage-turn').textContent = durationText(s.longestRunningTurnSec);
-      $('usage-longest').textContent = s.longestStreakDays + ' days';
+      const streakLive = s.currentStreakDays && s.currentStreakDays >= s.longestStreakDays;
+      $('usage-longest').textContent = streakLive
+        ? (s.longestStreakDays + ' days · live')
+        : (s.longestStreakDays + ' days (now ' + s.currentStreakDays + 'd)');
       $('usage-ag-steps').textContent = ag.records ? (format.format(ag.records) + ' (' + format.format(ag.conversations) + ' runs)') : (s.currentStreakDays + ' days');
+      if ($('scale-peak')) $('scale-peak').textContent = compact(s.peakDailyTokens);
+      if ($('scale-streak')) $('scale-streak').textContent = s.longestStreakDays + ' Days';
       $('usage-updated').textContent = dateFormat.format(new Date(data.generated_at));
       $('usage-next').textContent = 'Next refresh · ' + dateFormat.format(new Date(data.next_update_at));
       $('usage-status').textContent = '';
@@ -586,7 +596,7 @@ document.querySelector('.mobile-nav').addEventListener('click', event => {
         paint(target);
       }
     } catch (_) {
-      display.textContent = '228B+';
+      display.textContent = '249B+';
       $('usage-status').textContent = 'Live usage.json snapshot temporarily unavailable.';
     }
   }
