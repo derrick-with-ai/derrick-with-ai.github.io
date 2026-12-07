@@ -33,22 +33,24 @@
 </a>
 <nav class="desktop-nav" aria-label="Main">
 <a href="#ai-usage">01 / AI Activity</a>
-<a href="#scale">02 / Scale</a>
-<a href="#principles">03 / Principles</a>
-<a href="#logs">04 / Logs</a>
-<a href="harness.html">05 / Harness ↗</a>
-<a href="#channels">06 / Channels</a>
+<a href="#systems">02 / Systems</a>
+<a href="#scale">03 / Scale</a>
+<a href="#principles">04 / Principles</a>
+<a href="#logs">05 / Logs</a>
+<a href="harness.html">06 / Harness ↗</a>
+<a href="#channels">07 / Channels</a>
 </nav>
 <a class="btn nav-action" href="harness.html">Cleanroom Harness →</a>
 <details class="mobile-nav">
 <summary>Menu</summary>
 <nav aria-label="Main">
 <a href="#ai-usage">01 / AI Activity</a>
-<a href="#scale">02 / Scale</a>
-<a href="#principles">03 / Principles</a>
-<a href="#logs">04 / Logs</a>
-<a href="harness.html">05 / Harness ↗</a>
-<a href="#channels">06 / Channels</a>
+<a href="#systems">02 / Systems</a>
+<a href="#scale">03 / Scale</a>
+<a href="#principles">04 / Principles</a>
+<a href="#logs">05 / Logs</a>
+<a href="harness.html">06 / Harness ↗</a>
+<a href="#channels">07 / Channels</a>
 </nav>
 </details>
 </div>
@@ -145,10 +147,82 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 </div>
 </section>
 
+<section id="systems" class="content-section" aria-labelledby="systems-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">02 / SYSTEMS</p>
+<h2 id="systems-title">Active Engines &amp; Multi-Agent Runtimes</h2>
+</div>
+<p class="section-note">Autonomous control planes, deterministic execution, and fail-closed gates.</p>
+</div>
+<div class="systems-grid">
+<article class="card system-card">
+<p class="badge">DEV CONTROL PLANE</p>
+<h3>local-dev-agent (LDA)</h3>
+<p>A multi-agent development control plane orchestrating specialized engineering roles, formal research admission and certification workflows, and sealed hand-offs between agents.</p>
+<div class="tags">
+<span>Multi-Agent</span>
+<span>Sealed Hand-offs</span>
+<span>Deterministic JSON</span>
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">VERIFICATION GATE</p>
+<h3>quality-shield (QE Quality Lab)</h3>
+<p>Independent defect-finding and verification repository enforcing fail-closed release gates. Inspects provider-owned evidence and halts pipelines on missing evidence, hash drift, or self-claimed passes.</p>
+<div class="tags">
+<span>Fail-Closed</span>
+<span>Hash Integrity</span>
+<span>Audit Receipts</span>
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">EXECUTION &amp; RESEARCH</p>
+<h3>QuantEngine &amp; QuantLab</h3>
+<p>Quantitative execution engine providing exchange connectivity, real-time event processing, risk lifecycle management, and MCP automation, paired with an offline strategy research and scanning platform.</p>
+<div class="tags">
+<span>Real-time Processing</span>
+<span>Risk Controls</span>
+<span>MCP Tools</span>
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">DATA &amp; ATTRIBUTION</p>
+<h3>tick-data-center &amp; market-causality</h3>
+<p>Fail-closed tick data warehouse that ingests, verifies manifests, and deterministically replays market facts, coupled with a read-only causal knowledge engine enforcing point-in-time input discipline.</p>
+<div class="tags">
+<span>Replay Verifiability</span>
+<span>Causal Attribution</span>
+<span>Read-Only</span>
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">MEDIA &amp; EVAL PIPELINE</p>
+<h3>CognitoBrand</h3>
+<p>Stateful multi-agent rendering, audio synthesis, and pre-flight evaluation pipeline compiling verified engineering traces into deterministic Remotion builds with closed-loop telemetry.</p>
+<div class="tags">
+<span>Remotion Engine</span>
+<span>State-Machine QA</span>
+<span>Eval Flywheel</span>
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">LOCAL-FIRST LEARNING</p>
+<h3>Holton Math Lab &amp; EnglishOS</h3>
+<p>Local-first, paper-first adaptive practice systems built on structured skill trees, where constrained autonomous agents extend daily problem sets outward from verified mastery.</p>
+<div class="tags">
+<span>Local-First</span>
+<span>Paper-First</span>
+<span>Skill Trees</span>
+</div>
+</article>
+</div>
+</section>
+
 <section id="scale" class="content-section" aria-labelledby="scale-title">
 <div class="section-head">
 <div>
-<p class="eyebrow">02 / SCALE</p>
+<p class="eyebrow">03 / SCALE</p>
 <h2 id="scale-title">Operational Throughput &amp; Systems History</h2>
 </div>
 <p class="section-note">Audited agent volume, production reliability, and distributed systems performance.</p>
@@ -185,7 +259,7 @@ Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-c
 <section id="principles" class="content-section" aria-labelledby="principles-title">
 <div class="section-head">
 <div>
-<p class="eyebrow">03 / PRINCIPLES</p>
+<p class="eyebrow">04 / PRINCIPLES</p>
 <h2 id="principles-title">Workflows Compound. Prompts Do Not.</h2>
 </div>
 <p class="section-note">Reasoning freedom inside the workspace; deterministic gates at the boundaries.</p>
@@ -228,7 +302,7 @@ def verify_agent_output(receipt: QualityReceipt, expected_hash: str) -&gt; None:
 <section id="logs" class="content-section" aria-labelledby="logs-title">
 <div class="section-head">
 <div>
-<p class="eyebrow">04 / LOGS</p>
+<p class="eyebrow">05 / LOGS</p>
 <h2 id="logs-title">Selected Field Notes &amp; Failure Postmortems</h2>
 </div>
 <p class="section-note">Real failure modes observed across 100+ autonomous coding agents.</p>
@@ -279,7 +353,7 @@ def verify_agent_output(receipt: QualityReceipt, expected_hash: str) -&gt; None:
 <section id="tools" class="content-section" aria-labelledby="tools-title">
 <div class="section-head">
 <div>
-<p class="eyebrow">05 / TOOLS</p>
+<p class="eyebrow">06 / TOOLS</p>
 <h2 id="tools-title">Open-Source Rules &amp; Reference Harness</h2>
 </div>
 <p class="section-note">Plain-text Python 3.9+ stdlib · Zero telemetry · Built for daily production repos.</p>
@@ -307,7 +381,7 @@ def verify_agent_output(receipt: QualityReceipt, expected_hash: str) -&gt; None:
 <section id="channels" class="content-section" aria-labelledby="channels-title">
 <div class="section-head">
 <div>
-<p class="eyebrow">06 / CHANNELS</p>
+<p class="eyebrow">07 / CHANNELS</p>
 <h2 id="channels-title">Public Channels</h2>
 </div>
 <p class="section-note">Where failure postmortems, architecture teardowns, and open-source rules ship.</p>
