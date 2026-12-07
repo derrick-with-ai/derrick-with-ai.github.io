@@ -1,0 +1,26 @@
+{
+  "source": "Codex account usage API",
+  "updated_at": "2026-10-21T03:37:13.102519+00:00",
+  "summary": {
+    "lifetimeTokens": 102673613593,
+    "peakDailyTokens": 2168598819,
+    "longestRunningTurnSec": 96850,
+    "longestStreakDays": 71,
+    "currentStreakDays": 29
+  },
+  "claude_code": {
+    "baseline_tokens": 15894738589,
+    "baseline_until": "2026-04-24",
+    "since_tokens": 101854118027,
+    "since_records": 339793,
+    "total_tokens": 117748856616
+  },
+  "antigravity": {
+    "total_tokens": 7686849247,
+    "records": 35390,
+    "conversations": 561
+  },
+  "combined_total_tokens": 228109319456,
+  "generated_at": "2026-12-07T19:52:22.494756Z",
+  "next_update_at": "2026-12-08T12:00:00Z"
+}
