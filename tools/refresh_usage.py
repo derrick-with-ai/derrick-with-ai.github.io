@@ -124,7 +124,7 @@ def validate_ledger(ledger, allowed_lengths=(1, 2)):
 
 def collect_claude_records(directories, ledger):
     records, record_days, fingerprints = validate_ledger(ledger, allowed_lengths=(1, 2))
-    has_full_days = len(record_days) >= len(records)
+    has_cached_fp = bool(fingerprints)
     for directory in directories:
         root = Path(directory)
         if not root.is_dir():
@@ -142,7 +142,7 @@ def collect_claude_records(directories, ledger):
                 stat = path.stat()
                 fp = [stat.st_mtime_ns, stat.st_size]
                 fp_key = str(path)
-                if has_full_days and fingerprints.get(fp_key) == fp:
+                if has_cached_fp and fingerprints.get(fp_key) == fp:
                     continue
                 for number, row in read_rows(path):
                     try:
