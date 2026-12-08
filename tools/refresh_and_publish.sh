@@ -35,11 +35,12 @@ python3 tools/refresh_usage.py \
   --codex-ledger "$cache/codex_ledger.json" \
   --every-hours 0.25 \
   --out usage.json \
+  --sync-html index.html harness.html \
   "${exclude_args[@]}"
 
 git pull --rebase --autostash origin main || true
-if ! git diff --quiet -- usage.json; then
-  git add -- usage.json
+if ! git diff --quiet -- usage.json index.html harness.html; then
+  git add -- usage.json index.html harness.html
   git commit -m "Usage snapshot $(date -u +%FT%H:%MZ)"
   git push origin main
 else

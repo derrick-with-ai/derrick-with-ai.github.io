@@ -7,6 +7,7 @@ import json
 import math
 import os
 from pathlib import Path
+import re
 import sqlite3
 import sys
 import tempfile
@@ -363,6 +364,62 @@ def stage_json(path, data):
     return Path(name)
 
 
+def stage_text(path, content):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, name = tempfile.mkstemp(prefix=f'.{path.name}.', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+            stream.write(content)
+            stream.flush()
+            os.fsync(stream.fileno())
+    except BaseException:
+        Path(name).unlink(missing_ok=True)
+        raise
+    return Path(name)
+
+
+MILESTONE_BILLION_RE = re.compile(r'\b(\d{3,})B\+')
+SCALE_STREAK_RE = re.compile(r'(<p class="metric-value" id="scale-streak">)(\d+) Days(</p>)')
+SCALE_PEAK_RE = re.compile(r'(<p class="metric-value" id="scale-peak">)([\d.]+)B(</p>)')
+
+
+def sync_html_milestones(html_paths, output):
+    """Monotonically sync integer-billion token badges & scale fallback tiles in static HTML."""
+    floor_b = int(output['combined_total_tokens']) // 1_000_000_000
+    summary = output.get('summary') or {}
+    longest_streak = int(summary.get('longestStreakDays') or 0)
+    peak_daily_b = float(summary.get('peakDailyTokens') or 0) / 1_000_000_000.0
+    changed_paths = []
+
+    for raw_path in html_paths:
+        path = Path(raw_path)
+        original = path.read_text(encoding='utf-8')
+        updated = original
+        if floor_b >= 100:
+            updated = MILESTONE_BILLION_RE.sub(
+                lambda m: f"{max(int(m.group(1)), floor_b)}B+",
+                updated,
+            )
+        if longest_streak > 0:
+            updated = SCALE_STREAK_RE.sub(
+                lambda m: f"{m.group(1)}{max(int(m.group(2)), longest_streak)} Days{m.group(3)}",
+                updated,
+            )
+        if peak_daily_b > 0:
+            updated = SCALE_PEAK_RE.sub(
+                lambda m: f"{m.group(1)}{max(float(m.group(2)), round(peak_daily_b, 2)):.2f}B{m.group(3)}",
+                updated,
+            )
+        if updated != original:
+            staged = stage_text(path, updated)
+            try:
+                os.replace(staged, path)
+            finally:
+                staged.unlink(missing_ok=True)
+            changed_paths.append(path)
+    return changed_paths
+
+
 def refresh(
     claude_directories,
     ledger_path,
@@ -373,6 +430,7 @@ def refresh(
     codex_ledger_path=None,
     next_update_at=None,
     every_hours=0.25,
+    sync_html_paths=(),
 ):
     ledger_path, out_path = Path(ledger_path), Path(out_path)
     resolved_paths = [ledger_path.resolve(), out_path.resolve()]
@@ -483,6 +541,8 @@ def refresh(
     finally:
         for path in staged:
             path.unlink(missing_ok=True)
+    if sync_html_paths:
+        sync_html_milestones(sync_html_paths, output)
     return output
 
 
@@ -497,6 +557,7 @@ def main():
     parser.add_argument('--out', required=True)
     parser.add_argument('--next-update-at')
     parser.add_argument('--every-hours', type=float, default=0.25)
+    parser.add_argument('--sync-html', nargs='*', default=[], help='static HTML files to sync monotonic token/streak badges')
     parser.add_argument('--exclude', nargs='*', default=[], help='directories to skip explicitly')
     args = parser.parse_args()
     EXCLUDED.update(str(Path(p).expanduser()) for p in args.exclude)
@@ -511,6 +572,7 @@ def main():
             codex_ledger_path=args.codex_ledger,
             next_update_at=args.next_update_at,
             every_hours=args.every_hours,
+            sync_html_paths=args.sync_html,
         )
     except (OSError, ValueError, KeyError, TypeError, OverflowError, sqlite3.Error) as error:
         print(f'Usage refresh failed: {error}', file=sys.stderr)

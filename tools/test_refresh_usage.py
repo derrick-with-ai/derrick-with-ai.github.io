@@ -133,6 +133,39 @@ class RefreshUsageTests(unittest.TestCase):
         self.assertIn('live_telemetry', res)
         self.assertEqual(res['live_telemetry']['sync_interval_sec'], 900)
 
+    def test_sync_html_milestones_is_monotonic_and_preserves_decimals(self):
+        idx = self.root / 'index.html'
+        har = self.root / 'harness.html'
+        idx.write_text(
+            '<meta name="description" content="249B+ recorded tokens · 102.67B Codex · 15.89B Claude.">\n'
+            '<p class="metric-value" id="scale-peak">6.54B</p>\n'
+            '<p class="metric-value" id="scale-streak">78 Days</p>\n'
+            "display.textContent = '249B+';\n",
+            encoding='utf-8',
+        )
+        har.write_text('<a href="index.html">228B+ Token Ledger</a>\n', encoding='utf-8')
+        changed = usage.sync_html_milestones(
+            [idx, har],
+            {
+                'combined_total_tokens': 250_196_072_284,
+                'summary': {'longestStreakDays': 79, 'peakDailyTokens': 6_540_898_241},
+            },
+        )
+        self.assertEqual(len(changed), 2)
+        self.assertIn('250B+ recorded tokens · 102.67B Codex · 15.89B Claude.', idx.read_text(encoding='utf-8'))
+        self.assertIn('<p class="metric-value" id="scale-streak">79 Days</p>', idx.read_text(encoding='utf-8'))
+        self.assertIn("display.textContent = '250B+';", idx.read_text(encoding='utf-8'))
+        self.assertIn('250B+ Token Ledger', har.read_text(encoding='utf-8'))
+        # Re-running with lower/same values must be a no-op (monotonic)
+        changed_again = usage.sync_html_milestones(
+            [idx, har],
+            {
+                'combined_total_tokens': 240_000_000_000,
+                'summary': {'longestStreakDays': 75, 'peakDailyTokens': 5_000_000_000},
+            },
+        )
+        self.assertEqual(changed_again, [])
+
 
 if __name__ == '__main__':
     unittest.main()
