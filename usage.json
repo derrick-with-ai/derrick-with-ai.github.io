@@ -1,6 +1,6 @@
 {
   "source": "3-engine local deduplicated ledger (Codex + Claude Code + Antigravity)",
-  "updated_at": "2026-12-13T12:23:13.334850Z",
+  "updated_at": "2026-12-13T12:38:26.336758Z",
   "summary": {
     "lifetimeTokens": 124368619675,
     "peakDailyTokens": 6540898241,
@@ -35,6 +35,6 @@
     "conversations": 726
   },
   "combined_total_tokens": 251979817274,
-  "generated_at": "2026-12-13T12:23:13.334850Z",
-  "next_update_at": "2026-12-13T12:38:13.334850Z"
+  "generated_at": "2026-12-13T12:38:26.336758Z",
+  "next_update_at": "2026-12-13T12:53:26.336758Z"
 }
