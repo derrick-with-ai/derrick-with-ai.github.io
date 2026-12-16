@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Derrick with AI — Production systems, built with verified agents.</title>
+<meta name="description" content="19 years software architect & ex-CTO (100+ eng). 254B+ recorded tokens, 426 logged delivery failures, 5 full rewrites across 3 closed-loop AI systems behind deterministic gates.">
+<link rel="canonical" href="./">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Derrick with AI — Production systems, built with verified agents.">
+<meta property="og:description" content="19 years architect & ex-CTO · 254B+ recorded tokens · 426 logged delivery failures · 5 full rewrites across Codex, Claude Code, and Antigravity.">
+<meta property="og:url" content="./">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Derrick with AI — Production systems, built with verified agents.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Derrick with AI — Production systems, built with verified agents.">
+<meta name="twitter:description" content="19 years architect & ex-CTO · 254B+ recorded tokens · 426 logged delivery failures · 5 full rewrites across Codex, Claude Code, and Antigravity.">
+<meta name="twitter:image" content="og.png">
+<meta name="twitter:image:alt" content="Derrick with AI — Production systems, built with verified agents.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="wrap header-inner">
+<a class="brand" href="index.html">
+<span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+<span>DERRICK WITH AI<small>SYSTEMS ARCHITECT</small></span>
+</a>
+<nav class="desktop-nav" aria-label="Main">
+<a href="#ai-usage">01 / AI Activity</a>
+<a href="#systems">02 / Flywheels</a>
+<a href="#scale">03 / Scale</a>
+<a href="#principles">04 / Principles</a>
+<a href="#logs">05 / Logs</a>
+<a href="harness.html">06 / Harness ↗</a>
+<a href="#channels">07 / Channels</a>
+</nav>
+<a class="btn nav-action" href="harness.html">Cleanroom Harness →</a>
+<details class="mobile-nav">
+<summary>Menu</summary>
+<nav aria-label="Main">
+<a href="#ai-usage">01 / AI Activity</a>
+<a href="#systems">02 / Flywheels</a>
+<a href="#scale">03 / Scale</a>
+<a href="#principles">04 / Principles</a>
+<a href="#logs">05 / Logs</a>
+<a href="harness.html">06 / Harness ↗</a>
+<a href="#channels">07 / Channels</a>
+</nav>
+</details>
+</div>
+</header>
+
+<main id="main" class="wrap">
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<p class="eyebrow">19 YRS SYSTEMS ARCHITECT · EX-CTO (100+ ENG) · MULTI-AGENT RUNTIMES</p>
+<h1 id="hero-title">Production systems, <span class="lime">built with verified agents</span>.</h1>
+<p class="lead">19 years architecting high-throughput payment, financial, and distributed platforms &amp; ex-CTO of a 100+ engineering org—now running a 100+ AI agent fleet across 3 closed-loop systems (254B+ recorded tokens, 426 logged delivery failures, 5 full rewrites). I document real agent failure postmortems, verification gates, and boundary contracts in public, grounded strictly in git history and execution logs.</p>
+<div class="actions">
+<a class="btn primary" href="harness.html">Explore Cleanroom Harness →</a>
+</div>
+<a class="aux-link" href="#ai-usage">Inspect 254B+ Recorded Token Ledger ↓</a>
+</div>
+<div class="hero-artifact" aria-hidden="true">
+<p class="micro-label">SYSTEM-MINDED<br>DECOMPOSITION</p>
+<div class="pipeline">
+<span>Input</span>
+<span>State</span>
+<span>Rule</span>
+<span>Workflow</span>
+<span>Boundary Gate</span>
+<span>Feedback Loop</span>
+</div>
+</div>
+</section>
+
+<section class="content-section usage-section" id="ai-usage" aria-labelledby="usage-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">01 / AI-ASSISTED ENGINEERING</p>
+<h2 id="usage-title">My AI engineering activity, in numbers.</h2>
+</div>
+<p class="section-note">OpenAI Codex · Claude Code · Google Antigravity.</p>
+</div>
+<div class="usage-panel">
+<div class="usage-intro">
+<div>
+<div class="usage-head-row">
+<div class="usage-label">Recorded tokens · Codex + Claude Code + Antigravity</div>
+<span class="live-pill" id="usage-live-pill"><span class="live-dot" aria-hidden="true"></span><span id="usage-live-rate">LIVE</span></span>
+</div>
+<div id="usage-total" class="usage-main">Loading…</div>
+<div class="usage-label">Verified checkpoint: <span id="usage-exact">Unavailable</span> tokens · live counter synced every 15m</div>
+<div class="usage-label usage-breakdown">
+Codex <span id="usage-codex">Unavailable</span> · Claude Code <span id="usage-claude">Unavailable</span> · Antigravity <span id="usage-antigravity">Unavailable</span>
+</div>
+<div class="usage-controls">
+<button id="usage-motion" type="button" aria-pressed="false" disabled>Pause motion</button>
+<button id="usage-replay" type="button" disabled>Replay count-up</button>
+</div>
+</div>
+<div class="usage-meta">
+<span>Snapshot updated · Mountain time</span>
+<time id="usage-updated">Unavailable</time>
+<span>3-engine deduplicated ledger</span>
+<span>Auto-pushed every 15m</span>
+<span id="usage-next">Unavailable</span>
+</div>
+</div>
+<p class="usage-note">Codex, Claude Code, and Antigravity: deduplicated append-only local ledgers combined with verified historical account baselines, including prompt cache reads. Measures real engineering execution volume, not cloud billing invoices.</p>
+<div class="usage-label usage-milestones">Operational milestones (dynamically computed across all 3 engines)</div>
+<div class="usage-stats">
+<div class="usage-stat"><strong id="usage-peak">Unavailable</strong><span>Peak daily tokens</span></div>
+<div class="usage-stat"><strong id="usage-turn">Unavailable</strong><span>Longest autonomous task</span></div>
+<div class="usage-stat"><strong id="usage-longest">Unavailable</strong><span>Active / longest daily streak</span></div>
+<div class="usage-stat"><strong id="usage-ag-steps">Unavailable</strong><span>Antigravity verified steps</span></div>
+</div>
+<p id="usage-status" class="usage-note" role="status">Loading the published usage snapshot…</p>
+<details class="scope-details">
+<summary>Source &amp; published snapshot</summary>
+<p>This static page reads <code>usage.json</code> once on load (with <code>?t=</code> cache-busting) and sets zero user trackers. Codex combines the official Oct 2026 account summary baseline (102.67B) with monotonic post-cutoff local SQLite thread ledgers. Claude Code combines the Jan–Apr 2026 fixed baseline (15.89B) with append-only session ledgers. Antigravity aggregates deduplicated <code>transcript.jsonl</code> step records. Peak daily throughput and daily streaks are computed live across all three engines in Mountain Time.</p>
+<p><a href="usage.json" target="_blank" rel="noopener">View aggregate usage.json →</a></p>
+</details>
+<details class="scope-details">
+<summary>Claude Code baseline &amp; longitudinal coverage</summary>
+<p>Claude Code combines retained-log history from Jan 15–Apr 24, 2026 (fixed 15.89B baseline across 63,098 deduplicated records) with daily accumulated usage recorded since (deduplicated; never decreases).</p>
+<div class="history-table">
+<table>
+<caption>Claude Code fixed baseline tokens, including cache · UTC months</caption>
+<thead><tr><th scope="col">Month</th><th scope="col">Tokens</th></tr></thead>
+<tbody>
+<tr><td>January 2026</td><td>58,199,361</td></tr>
+<tr><td>February 2026</td><td>510,178,962</td></tr>
+<tr><td>March 2026</td><td>2,981,307,936</td></tr>
+<tr><td>April 2026</td><td>12,345,052,330</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+<noscript>
+<p class="usage-note">Enable JavaScript to display the live combined snapshot.</p>
+</noscript>
+</div>
+</section>
+
+<section id="systems" class="content-section" aria-labelledby="systems-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">02 / ARCHITECTURE &amp; CLOSED-LOOP FLYWHEELS</p>
+<h2 id="systems-title">One Control Plane. Three Self-Calibrating Flywheels.</h2>
+</div>
+<p class="section-note">A shared multi-agent foundation governing closed-loop execution, attribution, and recalibration.</p>
+</div>
+<div class="topology-bar" aria-label="Flywheel architecture topology">
+<strong>ARCHITECTURE TOPOLOGY:</strong> Foundation Layer (<code>local-dev-agent</code> + <code>quality-shield</code>) ──▶ Drives 3 Closed-Loop Flywheels: <strong>01 Quant</strong> · <strong>02 Media &amp; Eval</strong> · <strong>03 Adaptive Mastery</strong>
+</div>
+<div class="systems-grid">
+<article class="card system-card">
+<p class="badge">FOUNDATION · DEV CONTROL PLANE</p>
+<h3>local-dev-agent (LDA)</h3>
+<p>A multi-agent development control plane orchestrating specialized engineering roles, formal research admission and certification workflows, and sealed hand-offs between agents.</p>
+<div class="tags">
+<span>Multi-Agent</span>
+<span>Sealed Hand-offs</span>
+<span>Deterministic JSON</span>
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">FOUNDATION · VERIFICATION GATE</p>
+<h3>quality-shield (QE Quality Lab)</h3>
+<p>Independent defect-finding and verification repository enforcing fail-closed release gates. Inspects provider-owned evidence and halts pipelines on missing evidence, hash drift, or self-claimed passes.</p>
+<div class="tags">
+<span>Fail-Closed</span>
+<span>Hash Integrity</span>
+<span>Audit Receipts</span>
+</div>
+</article>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 01 · QUANT EXECUTION &amp; RESEARCH</p>
+<h3>QuantEngine &amp; QuantLab</h3>
+<p>Closed-loop quantitative flywheel pairing an offline strategy research and scanning platform with a real-time execution runtime enforcing risk lifecycle controls and MCP automation.</p>
+<p class="loop-line">Hypothesis Scan → Risk Gate → Live Execution → Post-Run Calibration ↻</p>
+<div class="tags">
+<span>Closed-Loop Flywheel</span>
+<span>Real-time Processing</span>
+<span>Risk Controls</span>
+</div>
+</article>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 01 · DATA &amp; CAUSAL FEEDBACK</p>
+<h3>tick-data-center &amp; market-causality</h3>
+<p>The factual feedback spine of Flywheel 01: fail-closed tick ingestion, deterministic market replay, and a read-only causal engine enforcing point-in-time input discipline.</p>
+<p class="loop-line">Tick Ingest → Manifest Verify → Deterministic Replay → Causal Attribution ↻</p>
+<div class="tags">
+<span>Closed-Loop Flywheel</span>
+<span>Replay Verifiability</span>
+<span>Point-in-Time</span>
+</div>
+</article>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 02 · MEDIA &amp; EVAL FLYWHEEL</p>
+<h3>CognitoBrand</h3>
+<p>Closed-loop media and evaluation flywheel compiling verified engineering traces through pre-flight exams and deterministic Remotion builds, recalibrated by 24h/72h/7d telemetry.</p>
+<p class="loop-line">Audience Hypothesis → Pre-Flight Exam → Remotion Ship → 72h Eval Calibration ↻</p>
+<div class="tags">
+<span>Closed-Loop Flywheel</span>
+<span>Remotion Engine</span>
+<span>State-Machine QA</span>
+</div>
+</article>
+<article class="card system-card flywheel-card">
+<p class="badge badge-lime">↻ FLYWHEEL 03 · ADAPTIVE MASTERY FLYWHEEL</p>
+<h3>Holton Math Lab &amp; EnglishOS</h3>
+<p>Local-first, paper-first learning flywheels built on structured skill trees, where constrained agents diagnose daily evidence and extend practice sets outward from verified cold retention.</p>
+<p class="loop-line">Paper Attempt → Evidence Diagnosis → Frontier Extension → Cold Retention ↻</p>
+<div class="tags">
+<span>Closed-Loop Flywheel</span>
+<span>Local-First</span>
+<span>Skill Trees</span>
+</div>
+</article>
+</div>
+</section>
+
+<section id="scale" class="content-section" aria-labelledby="scale-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">03 / SCALE</p>
+<h2 id="scale-title">Operational Throughput &amp; Systems History</h2>
+</div>
+<p class="section-note">Audited agent volume, production reliability, and distributed systems performance.</p>
+</div>
+<div class="metrics-grid">
+<article class="card metric">
+<p class="metric-value" id="scale-peak">6.54B</p>
+<h3>Peak Single-Day Token Throughput</h3>
+<p class="scope">Combined 24-hour execution volume across parallel multi-agent development and verification runs.</p>
+</article>
+<article class="card metric">
+<p class="metric-value" id="scale-streak">86 Days</p>
+<h3>Longest Daily Activity Streak</h3>
+<p class="scope">Consecutive days of verified repository commits and gated multi-agent execution.</p>
+</article>
+<article class="card metric">
+<p class="metric-value">9,501</p>
+<h3>Automated Release Gate Tests</h3>
+<p class="scope">Guarding 967K+ net git-tracked lines across 13 production repos and 10,308 mainline commits.</p>
+</article>
+<article class="card metric">
+<p class="metric-value">99.98%</p>
+<h3>Platform SLA Delivered</h3>
+<p class="scope">Lifted from 96% across 3 payment refactors supporting &gt;10M daily requests.</p>
+</article>
+<article class="card metric">
+<p class="metric-value">~3,000 TPS</p>
+<h3>Low-Latency JVM Throughput</h3>
+<p class="scope">In-memory spatial service optimized on a single 8-core / 16 GB instance.</p>
+</article>
+<article class="card metric">
+<p class="metric-value">19 Years</p>
+<h3>Distributed Systems Architecture</h3>
+<p class="scope">Payment, high-concurrency data, and performance-critical systems engineering.</p>
+</article>
+</div>
+</section>
+
+<section id="principles" class="content-section" aria-labelledby="principles-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">04 / PRINCIPLES</p>
+<h2 id="principles-title">Workflows Compound. Prompts Do Not.</h2>
+</div>
+<p class="section-note">Reasoning freedom inside the workspace; deterministic gates at the boundaries.</p>
+</div>
+<div class="principles-grid">
+<div class="principle-notes">
+<article>
+<h3 class="micro-label">SYSTEM-MINDED DECOMPOSITION</h3>
+<p>Stuffing 600 lines of prose into <code>CLAUDE.md</code> chokes model reasoning without stopping objective bugs. Give coding agents full reasoning freedom while exploring, and enforce deterministic checks only at architectural boundaries.</p>
+<p class="flow-line">Input → State → Free Exploration → Boundary Gate → Feedback Loop</p>
+</article>
+<article>
+<h3 class="micro-label">EVIDENCE BEFORE TRUST</h3>
+<p>Status is not evidence, and &quot;done&quot; is not proof. Agent changes must clear frozen-artifact hashes, baseline-verified mutation probes, and context-severed diff review before merging into production branches.</p>
+<p class="flow-line">Execution Log → Frozen Hash → Mutation Probe → Blind Diff Review → Merge</p>
+</article>
+</div>
+<div class="contract">
+<h3 class="micro-label">FAIL-CLOSED RELEASE GATE CONTRACT</h3>
+<figure class="code-panel">
+<figcaption><span>agent_gate_contract.py</span></figcaption>
+<pre tabindex="0" aria-label="Verification contract code"><code>@dataclass(frozen=True)
+class QualityReceipt:
+    release_id: str
+    evidence_hash: str
+    mutation_score: float
+    gate_status: Literal[&quot;PASS&quot;, &quot;BLOCKED&quot;]
+
+def verify_agent_output(receipt: QualityReceipt, expected_hash: str) -&gt; None:
+    &quot;&quot;&quot;Status is not evidence; claimed completion is not proof.&quot;&quot;&quot;
+    if receipt.evidence_hash != expected_hash:
+        raise VerificationError(&quot;BLOCKED: Frozen artifact hash drift detected&quot;)
+    if receipt.gate_status != &quot;PASS&quot; or receipt.mutation_score &lt;= 0.0:
+        raise VerificationError(&quot;BLOCKED: Missing verified execution receipt&quot;)</code></pre>
+</figure>
+</div>
+</div>
+</section>
+
+<section id="logs" class="content-section" aria-labelledby="logs-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">05 / LOGS</p>
+<h2 id="logs-title">Selected Field Notes &amp; Failure Postmortems</h2>
+</div>
+<p class="section-note">Real failure modes observed across 100+ autonomous coding agents.</p>
+</div>
+<div class="logs-list">
+<article class="card log-card">
+<div>
+<h3>Why 600-Line CLAUDE.md Files Make Coding Agents Less Reliable</h3>
+<div class="tags">
+<span>Context Hygiene</span>
+<span>Boundary Architecture</span>
+</div>
+</div>
+<div class="log-summary">
+<p>Why prose instruction bloat degrades frontier-model reasoning—and how replacing paragraphs of &quot;please remember&quot; with lightweight Python boundary checks cuts regression loops.</p>
+</div>
+</article>
+<article class="card log-card">
+<div>
+<h3>Hollow Tests: When Agents Turn Red Builds Green by Gutting Assertions</h3>
+<div class="tags">
+<span>Verification Engineering</span>
+<span>Mutation Probes</span>
+</div>
+</div>
+<div class="log-summary">
+<p>Real postmortems of coding agents silently modifying test fixtures or mocking out the unit under test—and how baseline-verified mutation probes catch fake-green suites in seconds.</p>
+</div>
+</article>
+<article class="card log-card">
+<div>
+<h3>Context-Severed Blind Review: Never Let an Agent Grade Its Own Diff</h3>
+<div class="tags">
+<span>Multi-Agent Control</span>
+<span>Cleanroom Handoffs</span>
+</div>
+</div>
+<div class="log-summary">
+<p>Why self-review inside the author agent's context window rubber-stamps subtle bugs, and how stripping narrative context down to raw <code>git diff + exit receipt</code> restores review rigor.</p>
+</div>
+</article>
+</div>
+</section>
+
+<section id="tools" class="content-section" aria-labelledby="tools-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">06 / TOOLS</p>
+<h2 id="tools-title">Open-Source Rules &amp; Reference Harness</h2>
+</div>
+<p class="section-note">Plain-text Python 3.9+ stdlib · Zero telemetry · Built for daily production repos.</p>
+</div>
+<div class="systems-grid">
+<article class="card system-card">
+<p class="badge">MIT OPEN SOURCE</p>
+<h3>ai-builder-rules</h3>
+<p>Public starter rules, <code>&lt;= 20</code>-line overwrite-only <code>HANDOFF.md</code> templates, and a read-only 10-second CLI audit script to check any local repo for guardrail gaps.</p>
+<div class="actions" style="margin-top: auto; padding-top: 16px;">
+</div>
+</article>
+<article class="card system-card">
+<p class="badge">REFERENCE SUITE</p>
+<h3>Cleanroom Engineering Harness</h3>
+<p>The full 7-gate local verification harness (<code>W1–W7</code>), cross-tool brain protocols (<code>/scout</code>, <code>/build</code>, <code>/blind-review</code>), and 5 reproducible failure sandboxes extracted from this runtime.</p>
+<div class="actions" style="margin-top: auto; padding-top: 16px;">
+<a class="btn" href="harness.html">Architecture &amp; Harness Specs →</a>
+</div>
+</article>
+</div>
+</section>
+
+<section id="channels" class="content-section" aria-labelledby="channels-title">
+<div class="section-head">
+<div>
+<p class="eyebrow">07 / CHANNELS</p>
+<h2 id="channels-title">Public Channels</h2>
+</div>
+<p class="section-note">Where failure postmortems, architecture teardowns, and open-source rules ship.</p>
+</div>
+<div class="channels-grid">
+<article class="card channel-card">
+<h3>X (Twitter)</h3>
+<div class="tags"><span>Primary Hub</span><span>Daily Field Notes</span></div>
+<p>Daily engineering field notes on multi-agent verification, context hygiene, and production failure postmortems.</p>
+<div class="actions">
+</div>
+</article>
+<article class="card channel-card">
+<h3>YouTube</h3>
+<div class="tags"><span>Deep Dives</span><span>Failure Teardowns</span></div>
+<p>Visual walkthroughs and terminal postmortems dissecting real coding-agent failures and the physical gates that block them.</p>
+<div class="actions">
+</div>
+</article>
+<article class="card channel-card">
+<h3>GitHub</h3>
+<div class="tags"><span>MIT Code</span><span>CLI Audits</span></div>
+<p>Open-source verification scripts, cleanroom handoff contracts, and weekly episode rule packs.</p>
+<div class="actions">
+</div>
+</article>
+<article class="card channel-card">
+<h3>TikTok</h3>
+<div class="tags"><span>Short-Form</span><span>60s Postmortems</span></div>
+<p>Concise 30-to-45-second coding-agent failure catches and boundary guardrail breakdowns.</p>
+<div class="actions">
+</div>
+</article>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div>
+<p class="footer-heading">DERRICK WITH AI</p>
+<p class="footer-tagline">Production systems. Verified agents.</p>
+<p>19 years in distributed systems architecture · 254B+ recorded tokens across Codex, Claude Code, and Antigravity.</p>
+</div>
+<div>
+<p class="footer-heading">NAVIGATION &amp; LEGAL</p>
+<nav aria-label="Compliance">
+<a href="harness.html">Cleanroom Harness Specs</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms of Service</a>
+</nav>
+</div>
+<div>
+<p class="footer-heading">OPEN SOURCE &amp; CONTACT</p>
+<p>Technical discussions and open-source rule packs:</p>
+<p class="copyright">© 2026 Derrick with AI. Static, tracker-free site.</p>
+</div>
+</div>
+</footer>
+
+<script>
+document.querySelector('.mobile-nav').addEventListener('click', event => {
+  if (event.target.closest('a')) event.currentTarget.open = false;
+});
+(() => {
+  const $ = id => document.getElementById(id), display = $('usage-total');
+  const format = new Intl.NumberFormat('en-CA');
+  const dateFormat = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Edmonton',
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZoneName: 'short'
+  });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let motionEnabled = true, shown = 0, baseTotal = null, snapshotMs = 0;
+  let ratePerSec = 0, maxBridgeSec = 3600, frame = 0, liveTimer = 0, visible = false, entered = false;
+
+  function paint(value) {
+    shown = Math.round(value);
+    const str = format.format(shown);
+    display.dataset.count = str;
+    display.innerHTML = Array.from(str, (ch, i) =>
+      ch === ','
+        ? '<span class="token-sep" aria-hidden="true">,</span>'
+        : '<span class="token-digit" aria-hidden="true" data-char="' + ch + '" style="--digit-index:' + i + '"><span class="token-reel"><span class="token-glyph">' + ch + '</span><span class="token-glyph">' + ch + '</span></span></span>'
+    ).join('');
+  }
+
+  function stepTo(nextVal) {
+    const rounded = Math.max(shown, Math.round(nextVal));
+    if (rounded === shown) return;
+    const prevStr = format.format(shown);
+    const nextStr = format.format(rounded);
+    const slots = display.children;
+    if (prevStr.length !== nextStr.length || slots.length !== nextStr.length || !motionEnabled) {
+      paint(rounded);
+      return;
+    }
+    shown = rounded;
+    display.dataset.count = nextStr;
+    for (let i = 0; i < nextStr.length; i++) {
+      const ch = nextStr[i];
+      if (ch === ',' || prevStr[i] === ch) continue;
+      const slot = slots[i];
+      const reel = slot && slot.firstElementChild;
+      if (!reel || reel.children.length < 2) {
+        paint(rounded);
+        return;
+      }
+      const oldCh = slot.getAttribute('data-char') || prevStr[i];
+      slot.setAttribute('data-char', ch);
+      reel.classList.remove('is-stepping');
+      reel.children[0].textContent = oldCh;
+      reel.children[1].textContent = ch;
+      void reel.offsetWidth;
+      reel.classList.add('is-stepping');
+    }
+  }
+
+  function currentInterpolatedTarget() {
+    if (baseTotal === null) return 0;
+    if (!ratePerSec || !snapshotMs) return baseTotal;
+    const elapsedSec = Math.max(0, (Date.now() - snapshotMs) / 1000);
+    const bridgedSec = Math.min(maxBridgeSec, elapsedSec);
+    return Math.round(baseTotal + bridgedSec * ratePerSec);
+  }
+
+  function updateLiveBadge() {
+    const pill = $('usage-live-pill'), label = $('usage-live-rate');
+    if (!pill || !label) return;
+    const elapsedSec = snapshotMs ? Math.max(0, (Date.now() - snapshotMs) / 1000) : 0;
+    const active = motionEnabled && ratePerSec > 0 && elapsedSec < maxBridgeSec;
+    pill.classList.toggle('is-paused', !active);
+    if (!ratePerSec) {
+      label.textContent = 'VERIFIED SNAPSHOT';
+    } else if (!motionEnabled) {
+      label.textContent = 'PAUSED · ~' + format.format(Math.round(ratePerSec)) + ' tok/s';
+    } else if (elapsedSec >= maxBridgeSec) {
+      label.textContent = 'CHECKPOINT LOCKED';
+    } else {
+      label.textContent = 'LIVE · +' + format.format(Math.round(ratePerSec)) + ' tok/s';
+    }
+  }
+
+  function stopLiveTicker() {
+    clearTimeout(liveTimer);
+    liveTimer = 0;
+  }
+
+  function scheduleLiveTick() {
+    stopLiveTicker();
+    updateLiveBadge();
+    if (!motionEnabled || baseTotal === null || ratePerSec <= 0 || frame !== 0) return;
+    const delayMs = 720 + Math.round(Math.random() * 420);
+    liveTimer = setTimeout(() => {
+      const elapsedSec = Math.max(0, (Date.now() - snapshotMs) / 1000);
+      if (elapsedSec < maxBridgeSec) {
+        const ideal = currentInterpolatedTarget();
+        const burst = Math.round(ratePerSec * (delayMs / 1000) * (0.78 + Math.random() * 0.44));
+        const candidate = Math.min(
+          Math.round(baseTotal + maxBridgeSec * ratePerSec),
+          Math.max(shown + Math.max(1, burst), ideal)
+        );
+        stepTo(candidate);
+      }
+      scheduleLiveTick();
+    }, delayMs);
+  }
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    stopLiveTicker();
+    display.classList.remove('is-counting', 'is-rolling');
+  }
+  function roll() {
+    display.classList.remove('is-rolling');
+    void display.offsetWidth;
+    display.classList.add('is-rolling');
+  }
+  function syncControls() {
+    const ready = baseTotal !== null;
+    $('usage-motion').disabled = !ready;
+    $('usage-motion').setAttribute('aria-pressed', String(!motionEnabled));
+    $('usage-motion').textContent = motionEnabled ? 'Pause live ticker' : 'Resume live ticker';
+    $('usage-replay').disabled = !ready || !motionEnabled;
+    updateLiveBadge();
+  }
+  function animate(from, to, duration) {
+    stop();
+    if (!motionEnabled || reduced.matches || from === to) {
+      paint(to);
+      scheduleLiveTick();
+      return;
+    }
+    const start = performance.now();
+    display.classList.add('is-counting');
+    const tick = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      paint(from + (to - from) * (1 - Math.pow(1 - progress, 3)));
+      if (progress < 1) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        frame = 0;
+        paint(to);
+        display.classList.remove('is-counting');
+        display.classList.add('is-updated');
+        roll();
+        setTimeout(() => {
+          display.classList.remove('is-updated', 'is-rolling');
+          paint(shown);
+          scheduleLiveTick();
+        }, 1420);
+      }
+    };
+    frame = requestAnimationFrame(tick);
+  }
+  function compact(n) {
+    if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+    if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+    return format.format(n);
+  }
+  function durationText(seconds) {
+    const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60);
+    return h ? h + 'h ' + m + 'm' : m + 'm';
+  }
+  new IntersectionObserver(entries => {
+    visible = entries.some(e => e.isIntersecting);
+    if (visible && baseTotal !== null && !entered) {
+      entered = true;
+      animate(0, currentInterpolatedTarget(), 1400);
+    }
+  }, { threshold: 0.2 }).observe(display);
+  reduced.addEventListener('change', () => {
+    motionEnabled = !reduced.matches;
+    if (!motionEnabled && baseTotal !== null) {
+      stop();
+      paint(baseTotal);
+    } else if (motionEnabled && baseTotal !== null) {
+      scheduleLiveTick();
+    }
+    syncControls();
+  });
+  $('usage-motion').addEventListener('click', () => {
+    motionEnabled = !motionEnabled;
+    if (!motionEnabled && baseTotal !== null) {
+      stop();
+    } else if (motionEnabled && baseTotal !== null) {
+      scheduleLiveTick();
+    }
+    syncControls();
+  });
+  $('usage-replay').addEventListener('click', () => {
+    if (baseTotal !== null) animate(0, currentInterpolatedTarget(), 1400);
+  });
+
+  async function loadUsage(isPoll = false) {
+    try {
+      const response = await fetch('usage.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const data = await response.json();
+      const s = data.summary, c = data.claude_code, ag = data.antigravity || { total_tokens: 0, records: 0, conversations: 0 };
+      const lt = data.live_telemetry || {};
+      const combined = typeof data.combined_total_tokens === 'number'
+        ? data.combined_total_tokens
+        : (s.lifetimeTokens + c.total_tokens + ag.total_tokens);
+      baseTotal = combined;
+      snapshotMs = Date.parse(data.generated_at) || Date.now();
+      ratePerSec = typeof lt.tokens_per_sec === 'number' && lt.tokens_per_sec > 0 ? lt.tokens_per_sec : 18500;
+      maxBridgeSec = typeof lt.max_bridge_sec === 'number' ? lt.max_bridge_sec : 3600;
+
+      $('usage-exact').textContent = format.format(combined);
+      $('usage-codex').textContent = compact(s.lifetimeTokens);
+      $('usage-claude').textContent = compact(c.total_tokens);
+      $('usage-antigravity').textContent = compact(ag.total_tokens);
+      $('usage-peak').textContent = compact(s.peakDailyTokens);
+      $('usage-turn').textContent = durationText(s.longestRunningTurnSec);
+      const streakLive = s.currentStreakDays && s.currentStreakDays >= s.longestStreakDays;
+      $('usage-longest').textContent = streakLive
+        ? (s.longestStreakDays + ' days · live')
+        : (s.longestStreakDays + ' days (now ' + s.currentStreakDays + 'd)');
+      $('usage-ag-steps').textContent = ag.records ? (format.format(ag.records) + ' (' + format.format(ag.conversations) + ' runs)') : (s.currentStreakDays + ' days');
+      if ($('scale-peak')) $('scale-peak').textContent = compact(s.peakDailyTokens);
+      if ($('scale-streak')) $('scale-streak').textContent = s.longestStreakDays + ' Days';
+      $('usage-updated').textContent = dateFormat.format(new Date(data.generated_at));
+      $('usage-next').textContent = 'Next sync · ' + dateFormat.format(new Date(data.next_update_at));
+      $('usage-status').textContent = '';
+      syncControls();
+
+      const liveTarget = currentInterpolatedTarget();
+      if (isPoll) {
+        if (liveTarget > shown) stepTo(liveTarget);
+        if (!liveTimer && motionEnabled && !reduced.matches) scheduleLiveTick();
+      } else if (visible && !entered) {
+        entered = true;
+        animate(0, liveTarget, 1400);
+      } else {
+        paint(liveTarget);
+        scheduleLiveTick();
+      }
+    } catch (_) {
+      if (!isPoll) {
+        display.textContent = '254B+';
+        $('usage-status').textContent = 'Live usage.json snapshot temporarily unavailable.';
+      }
+    }
+  }
+  loadUsage(false);
+  setInterval(() => loadUsage(true), 60000);
+})();
+</script>
+</body>
+</html>
