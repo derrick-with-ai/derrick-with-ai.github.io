@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDA · Automated Quant Research &amp; Verification Funnel</title>
+<style>
+  :root {
+    --bg: #070b14;
+    --bg-grad: radial-gradient(1200px 600px at 15% -10%, rgba(56, 189, 248, 0.12), transparent 60%), radial-gradient(1000px 500px at 85% 0%, rgba(99, 102, 241, 0.12), transparent 55%);
+    --card: rgba(15, 23, 42, 0.86);
+    --card-2: rgba(20, 30, 52, 0.92);
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-2: #6366f1;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+    --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    background-attachment: fixed;
+    color: var(--text);
+    padding: 24px 28px 48px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1400px; margin: 0 auto; }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .title h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #f8fafc, #93c5fd);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .title .sub, .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  a.btn-back {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 12.5px;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
+  }
+  a.btn-back:hover { opacity: 0.92; }
+  .pill {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1180px) { .kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 680px) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 13px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.45), transparent);
+  }
+  .kpi .lbl { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+  .kpi .val { font-size: 24px; font-weight: 750; margin-top: 6px; letter-spacing: -0.02em; }
+  .kpi .sub { font-size: 11.5px; color: #7dd3fc; margin-top: 4px; }
+  .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 1100px) { .grid-2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  }
+  .card h2 {
+    margin: 0 0 14px 0;
+    font-size: 15px;
+    font-weight: 650;
+    color: #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .funnel-row {
+    display: grid;
+    grid-template-columns: 195px 1fr 126px;
+    align-items: center;
+    gap: 12px;
+    margin: 9px 0;
+    font-size: 13px;
+  }
+  .bar-bg {
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+    border-radius: 999px;
+    height: 15px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--accent), var(--accent-2));
+  }
+  .tag {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    background: rgba(51, 65, 85, 0.6);
+    color: #e2e8f0;
+    margin: 2px 4px 2px 0;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+  }
+  .tag.green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.3); }
+  .tag.amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border-color: rgba(245, 158, 11, 0.3); }
+  .tag.red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.3); }
+  .tag.blue { background: rgba(59, 130, 246, 0.16); color: #93c5fd; border-color: rgba(59, 130, 246, 0.3); }
+  .h2-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+  @media (max-width: 900px) { .h2-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .h2-box {
+    background: var(--card-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .h2-box .k { font-size: 11.5px; color: var(--muted); }
+  .h2-box .v { font-size: 20px; font-weight: 700; margin-top: 4px; color: #f8fafc; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; background: rgba(15, 23, 42, 0.55); }
+  tbody tr:hover td { background: rgba(56, 189, 248, 0.05); }
+  .scroll-x { overflow-x: auto; }
+  .note {
+    background: rgba(30, 41, 59, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    color: #cbd5e1;
+    margin-top: 10px;
+  }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div class="title">
+      <h1>LDA · Automated Quant Strategy Mining &amp; Fail-Closed Verification Funnel</h1>
+      <div class="sub">Sanitized Public Snapshot · 2020–2023 Development Window Only · Zero Strategy Source Code, Zero Factor Names, Zero Out-of-Sample / Live Leakage</div>
+    </div>
+    <div class="controls">
+      <span class="pill">Snapshot: 2026-12-15 21:52:46 CST</span>
+      <span class="pill">Static Public Edition</span>
+      <a class="btn-back" href="portfolio.html">← Back to Portfolio</a>
+    </div>
+  </div>
+
+  <!-- Top 8 KPIs in 1 row -->
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">AI Proposals</div><div class="val">64,435</div><div class="sub">Multi-proposer total runs</div></div>
+    <div class="kpi"><div class="lbl">Probe Passed</div><div class="val" style="color:#22d3ee">17,499</div><div class="sub">27.2% (2,372 AST dups blocked)</div></div>
+    <div class="kpi"><div class="lbl">Exam Entered</div><div class="val" style="color:#60a5fa">14,913</div><div class="sub">14,884 scored (29 gap)</div></div>
+    <div class="kpi"><div class="lbl">Sim Traded</div><div class="val" style="color:#a78bfa">12,023</div><div class="sub">80.8% active trading</div></div>
+    <div class="kpi"><div class="lbl">1× Net Sharpe&gt;0</div><div class="val" style="color:#10b981">4,411</div><div class="sub">29.6% of scored</div></div>
+    <div class="kpi"><div class="lbl">2× Net Sharpe&gt;0</div><div class="val" style="color:#f59e0b">3,391</div><div class="sub">Gross&gt;0.8: 1,117 | &gt;1.2: 281</div></div>
+    <div class="kpi"><div class="lbl">Standalone Gate A</div><div class="val" style="color:#f87171">0</div><div class="sub">Fail-closed zero admission</div></div>
+    <div class="kpi"><div class="lbl">Specialist / Dual</div><div class="val" style="color:#f87171">0</div><div class="sub">Total admitted: 0</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2>End-to-End Development Attrition Funnel <span class="tag blue">2020–2023 Dev Universe</span></h2>
+      <div id="funnel-bars"></div>
+      <div class="note">
+        <strong>Accounting Transparency:</strong> Intake submitted <code>15,127</code> unique-AST candidates; <code>14,913</code> entered the dev exam queue (<code>214</code> dispatch delta) and <code>14,884</code> completed scoring (<code>29</code> pending/unscored gap, not counted as failures). Between <code>1×</code> (<code>4,411</code>) and <code>2×</code> (<code>3,391</code>) cost levels, <code>1,020</code> is an unpaired aggregate count difference rather than confirmed individual flips.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pre-Screen Filters &amp; Gate A Rejection Breakdown <span class="tag red">Multi-Label (Non-Exclusive)</span></h2>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Harness² L1 Pre-Exam Engineering Filters (54,319 Ledger Records):</div>
+      <div id="l1-tags" style="margin-bottom:14px"></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px">Gate A Robustness Rejection Flags Across 14,884 Scored Strategies:</div>
+      <div id="gatea-tags"></div>
+      <div class="note">
+        <strong>Why Zero Admitted Matters:</strong> Even though <code>3,391</code> candidates show positive <code>2×</code> net Sharpe in-sample, multi-dimensional robustness checks—benchmark alpha significance, timing perturbation, calendar-year regime stability, permutation luck, and single-asset concentration—reject fragile strategies before out-of-sample or live deployment.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Harness² Engineering Flywheel &amp; Zero-Leakage Feedback <span class="tag green">No Exam Leakage to Learning</span></h2>
+    <div class="h2-grid">
+      <div class="h2-box"><div class="k">Trial Ledger Records</div><div class="v">54,319</div></div>
+      <div class="h2-box"><div class="k">Unique AST Structures</div><div class="v" style="color:#38bdf8">26,325</div></div>
+      <div class="h2-box"><div class="k">AST Duplicates Blocked</div><div class="v" style="color:#f59e0b">2,781</div></div>
+      <div class="h2-box"><div class="k">Out-of-Sample / Live Touched</div><div class="v" style="color:#10b981">0 (Sealed)</div></div>
+    </div>
+    <div style="font-size:13px;color:#cbd5e1">
+      Only desensitized pre-exam engineering outcomes (syntax/SDK errors, dead zero-trade conditions, turnover caps, and AST fingerprints) feed back into next-round AI generation—steering proposers away from crowded domains and repeated structural clones without exposing evaluation metrics.
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Active Track Profiles &amp; Recent Research Phases (Anonymized) <span class="tag blue">Track vs. Train Architecture</span></h2>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Track / Profile</th>
+            <th>Mode</th>
+            <th>Timeframe Scope</th>
+            <th>Factor Combination</th>
+            <th>Readiness Tier</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>HTF Regime × LTF Trigger</strong></td>
+            <td>MTF Cooperation</td>
+            <td class="mono">1d→1h, 12h→1h, 4h→15m, 12h→15m, 4h→5m</td>
+            <td>Single &amp; 2–3 Factor (Zero Fitted Weights)</td>
+            <td><span class="tag green">DEV_ONLY → PAPER</span></td>
+            <td><span class="tag blue">Active Train</span></td>
+          </tr>
+          <tr>
+            <td><strong>Standalone Multi-Timeframe</strong></td>
+            <td>Single-TF</td>
+            <td class="mono">15m, 30m, 1h, 2h, 4h, 6h, 12h, 1d</td>
+            <td>Single &amp; Equal Rank-Z</td>
+            <td><span class="tag green">Core Universe</span></td>
+            <td><span class="tag blue">Active Train</span></td>
+          </tr>
+          <tr>
+            <td><strong>Extended Data &amp; Volatility Specialist</strong></td>
+            <td>Mixed MTF</td>
+            <td class="mono">15m, 1h, 12h (12h→1h, 12h→15m)</td>
+            <td>Single, Equal Rank-Z, HTF Gate</td>
+            <td><span class="tag amber">DEV_ONLY (Gated)</span></td>
+            <td><span class="tag blue">Active Train</span></td>
+          </tr>
+          <tr>
+            <td><strong>Historical Phases (#00–#23)</strong></td>
+            <td>12h Baseline → P1.5</td>
+            <td class="mono">12h / 1d</td>
+            <td>64,435 Proposals → 14,884 Scored</td>
+            <td><span class="tag">Audited Baseline</span></td>
+            <td><span class="tag red">0 Admitted</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Individual Candidate Audit Trace: Anonymized Candidate #A-04 <span class="tag red">REJECTED AT GATE A</span></h2>
+    <div class="scroll-x">
+      <table>
+        <thead>
+          <tr>
+            <th>Candidate</th>
+            <th>1× Net Sharpe</th>
+            <th>2× Net Sharpe</th>
+            <th>Approx Gross Sharpe</th>
+            <th>2× Max Drawdown</th>
+            <th>Trades</th>
+            <th>Daily Turnover</th>
+            <th>Free Params</th>
+            <th>Rejection Flags</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>#A-04 (Redacted)</strong></td>
+            <td style="color:#10b981;font-weight:700">1.52</td>
+            <td style="color:#34d399;font-weight:700">1.21</td>
+            <td>1.84</td>
+            <td>4.88%</td>
+            <td>326</td>
+            <td>0.024</td>
+            <td>3</td>
+            <td>
+              <span class="tag red">BTC_ALPHA_INSIGNIFICANT</span>
+              <span class="tag red">SINGLE_COIN_CONC_FAIL</span>
+              <span class="tag red">TIME_FRAGILE_FAIL</span>
+              <span class="tag red">YEAR_REGIME_FAIL</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const funnel = [
+  ["1. AI Proposals", 64435, "100.0%"],
+  ["2. Synthetic Probe Pass", 17499, "27.2%"],
+  ["3. Deduped & Submitted", 15127, "23.5%"],
+  ["4. Dev Exam Entered", 14913, "23.1%"],
+  ["5. Scored in Dev Exam", 14884, "23.1%"],
+  ["6. Simulated Trades > 0", 12023, "18.7%"],
+  ["7. 1× Net Sharpe > 0", 4411, "6.8%"],
+  ["8. 2× Net Sharpe > 0", 3391, "5.3%"],
+  ["9. Admitted (Gate A / Dual)", 0, "0.0%"]
+];
+document.getElementById("funnel-bars").innerHTML = funnel.map(([label, val, pct]) => `
+  <div class="funnel-row">
+    <div>${label}</div>
+    <div class="bar-bg"><div class="bar-fill" style="width:${Math.max(val ? 1.5 : 0, (val / 64435) * 100)}%"></div></div>
+    <div style="text-align:right" class="mono"><b>${val.toLocaleString()}</b> <span style="color:#94a3b8">(${pct})</span></div>
+  </div>
+`).join("");
+
+const l1 = [
+  ["NO_REGISTERED_STRATEGY", 10176],
+  ["SYNTHETIC_ALWAYS_ZERO_TRADE", 9443],
+  ["SYNTHETIC_RUNTIME_ERROR", 3389],
+  ["AST_DUPLICATE_BLOCKED", 2781],
+  ["MULTIFACTOR_FIELD_CAP_EXCEEDED", 907],
+  ["NOISE_TURNOVER_EXCEEDED", 499],
+  ["UNSAFE_IMPORT_OR_BUILTIN", 353]
+];
+document.getElementById("l1-tags").innerHTML = l1.map(([k, v]) =>
+  `<span class="tag amber">${k}: ${v.toLocaleString()}</span>`
+).join("");
+
+const gateA = [
+  ["BTC_ALPHA_INSIGNIFICANT", 14618],
+  ["TIME_FRAGILE_FAIL", 14082],
+  ["COST_FRAGILE_FAIL", 13480],
+  ["YEAR_REGIME_FAIL", 13465],
+  ["LOW_1X_SHARPE", 13311],
+  ["PERM_LUCK_FAIL", 12600],
+  ["SINGLE_COIN_CONC_FAIL", 9375],
+  ["ROUND_TRIPS_BELOW_50", 5116],
+  ["INSUFFICIENT_ACTIVE_DAYS", 3022],
+  ["TOO_MANY_FREE_PARAMS", 321]
+];
+document.getElementById("gatea-tags").innerHTML = gateA.map(([k, v]) =>
+  `<span class="tag red">${k}: ${v.toLocaleString()}</span>`
+).join("");
+</script>
+</body>
+</html>
