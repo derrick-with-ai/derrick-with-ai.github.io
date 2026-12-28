@@ -1,8 +1,8 @@
 {
   "source": "3-engine local deduplicated ledger (Codex + Claude Code + Antigravity)",
-  "updated_at": "2026-12-27T23:57:09.652754Z",
+  "updated_at": "2026-12-28T00:12:20.334025Z",
   "summary": {
-    "lifetimeTokens": 128516124819,
+    "lifetimeTokens": 128520393556,
     "peakDailyTokens": 6540898241,
     "longestRunningTurnSec": 116070,
     "longestStreakDays": 98,
@@ -11,9 +11,9 @@
   "codex": {
     "baseline_tokens": 102673613593,
     "baseline_until": "2026-10-21T03:37:13Z",
-    "since_tokens": 25842511226,
+    "since_tokens": 25846779963,
     "since_threads": 11810,
-    "total_tokens": 128516124819
+    "total_tokens": 128520393556
   },
   "claude_code": {
     "baseline_tokens": 15894738589,
@@ -23,18 +23,18 @@
     "total_tokens": 117989440617
   },
   "live_telemetry": {
-    "trailing_7d_tokens": 4403472063,
-    "today_tokens": 761039063,
-    "tokens_per_sec": 7280.9,
+    "trailing_7d_tokens": 4408123046,
+    "today_tokens": 765690046,
+    "tokens_per_sec": 7288.6,
     "sync_interval_sec": 900,
     "max_bridge_sec": 2700
   },
   "antigravity": {
-    "total_tokens": 17403979688,
-    "records": 77586,
+    "total_tokens": 17404361934,
+    "records": 77594,
     "conversations": 1008
   },
-  "combined_total_tokens": 263909545124,
-  "generated_at": "2026-12-27T23:57:09.652754Z",
-  "next_update_at": "2026-12-28T00:12:09.652754Z"
+  "combined_total_tokens": 263914196107,
+  "generated_at": "2026-12-28T00:12:20.334025Z",
+  "next_update_at": "2026-12-28T00:27:20.334025Z"
 }
