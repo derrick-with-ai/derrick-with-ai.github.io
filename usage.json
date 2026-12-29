@@ -1,6 +1,6 @@
 {
   "source": "3-engine local deduplicated ledger (Codex + Claude Code + Antigravity)",
-  "updated_at": "2026-12-29T08:45:04.642471Z",
+  "updated_at": "2026-12-29T09:00:17.736003Z",
   "summary": {
     "lifetimeTokens": 128631538682,
     "peakDailyTokens": 6540898241,
@@ -23,18 +23,18 @@
     "total_tokens": 117989440617
   },
   "live_telemetry": {
-    "trailing_7d_tokens": 3694093940,
-    "today_tokens": 107445084,
-    "tokens_per_sec": 6108.0,
+    "trailing_7d_tokens": 3703796644,
+    "today_tokens": 117147788,
+    "tokens_per_sec": 6124.0,
     "sync_interval_sec": 900,
     "max_bridge_sec": 2700
   },
   "antigravity": {
-    "total_tokens": 18184231008,
-    "records": 80769,
+    "total_tokens": 18193933712,
+    "records": 80798,
     "conversations": 1023
   },
-  "combined_total_tokens": 264805210307,
-  "generated_at": "2026-12-29T08:45:04.642471Z",
-  "next_update_at": "2026-12-29T09:00:04.642471Z"
+  "combined_total_tokens": 264814913011,
+  "generated_at": "2026-12-29T09:00:17.736003Z",
+  "next_update_at": "2026-12-29T09:15:17.736003Z"
 }
